@@ -119,6 +119,11 @@
   --gradient-band: linear-gradient(90deg, var(--primary) 0%, oklch(0.55 0.2 345) 35%, var(--gold) 70%, var(--panama) 100%);
 }
 
+[hidden]{display:none!important}  
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-weight:700;border:2px dashed var(--pri)} /* círculo donde irá la foto */
+.prof{display:grid;margin-top:16px}
+.prof div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--bd);padding:10px 0} 
+
 @layer base {
   * {
     border-color: var(--color-border);
