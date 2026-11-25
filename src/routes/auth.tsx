@@ -5,14 +5,18 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { DemoLogin } from "@/components/app/demo-login";
 
 type Search = { redirect: string | undefined; mode: "registro" | undefined };
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>): Search => ({
-    redirect: typeof s.redirect === "string" && s.redirect.startsWith("/") ? s.redirect : undefined,
-    mode: s.mode === "registro" ? "registro" : undefined,
-  }),
+ validateSearch: (s: Record<string, unknown>): Search => {
+  const redirect = s["redirect"]; // se guarda en una variable para que TypeScript sepa que es string
+  return {
+    redirect: typeof redirect === "string" && redirect.startsWith("/") ? redirect : undefined,
+    mode: s["mode"] === "registro" ? "registro" : undefined,
+  };
+},
   head: () => ({
     meta: [
       { title: "Iniciar sesión · Actividades UTP" },
@@ -57,7 +61,8 @@ function AuthPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
+    <div className="mx-auto max-w-md space-y-6 px-4 py-12">
+      <DemoLogin redirect={search.redirect} />
       <form onSubmit={submit} className="space-y-4 rounded-2xl bg-card p-6 shadow-card">
         <h1 className="font-display text-2xl font-extrabold text-primary">{signup ? "Crear cuenta" : "Iniciar sesión"}</h1>
         {signup && (

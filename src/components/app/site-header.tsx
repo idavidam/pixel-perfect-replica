@@ -19,9 +19,11 @@ const activeCls = "bg-primary-soft text-primary";
 export function useSignOut() {
   const qc = useQueryClient();
   const navigate = useNavigate();
+  const { signOutDemo } = useAuth();
   return async () => {
     await qc.cancelQueries();
     qc.clear();
+    signOutDemo();
     await supabase.auth.signOut();
     navigate({ to: "/", replace: true });
   };
@@ -44,7 +46,7 @@ export function BrandMark({ light = false }: { light?: boolean }) {
 }
 
 export function SiteHeader() {
-  const { user, profile, isStaff, isAdmin } = useAuth();
+  const { isLoggedIn, profile, displayName, email, isStaff, isAdmin } = useAuth();
   const signOut = useSignOut();
   const [open, setOpen] = useState(false);
 
@@ -56,7 +58,7 @@ export function SiteHeader() {
       <Link to="/cronograma" className={linkCls} activeProps={{ className: activeCls }} onClick={() => setOpen(false)}>
         Cronograma
       </Link>
-      {user && (
+      {isLoggedIn && (
         <>
           <Link to="/mi-horario" className={linkCls} activeProps={{ className: activeCls }} onClick={() => setOpen(false)}>
             Mi horario
@@ -79,7 +81,7 @@ export function SiteHeader() {
     </>
   );
 
-  const initials = (profile?.nombre || user?.email || "U").slice(0, 2).toUpperCase();
+  const initials = (displayName || email || "U").slice(0, 2).toUpperCase();
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
@@ -97,7 +99,7 @@ export function SiteHeader() {
               </Link>
             </Button>
           )}
-          {user ? (
+          {isLoggedIn ? (
             <DropdownMenu>
               <DropdownMenuTrigger className="rounded-full focus-visible:ring-2 focus-visible:ring-ring" aria-label="Menú de cuenta">
                 <Avatar className="size-9 border-2 border-primary/30">
@@ -107,8 +109,8 @@ export function SiteHeader() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel className="truncate">
-                  {profile?.nombre || "Mi cuenta"}
-                  <span className="block truncate text-xs font-normal text-muted-foreground">{user.email}</span>
+                  {displayName || "Mi cuenta"}
+                  <span className="block truncate text-xs font-normal text-muted-foreground">{email}</span>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild><Link to="/perfil"><User /> Mi perfil</Link></DropdownMenuItem>
