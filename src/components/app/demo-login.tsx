@@ -29,13 +29,14 @@ export function DemoLogin({ redirect }: { redirect: string | undefined }) {
     }
     signInDemo({ role, nombre: nombre.trim() || ROLE_LABEL[role], facultad: role === "estudiante" ? facultad : "" });
     toast.success(`Entraste como ${ROLE_LABEL[role]}`);
-    navigate({ to: redirect ?? "/" }); // vuelve a donde estabas, o al inicio
+    navigate({ to: role === "estudiante" ? "/" : (redirect ?? "/") }); // el estudiante siempre va al inicio
+  
   };
 
   return (
     <form onSubmit={enter} className="space-y-4 rounded-2xl bg-card p-6 shadow-card">
-      <h2 className="font-display text-xl font-extrabold text-primary">Entrar según tu rol</h2>
-      <p className="text-sm text-muted-foreground">Sede {SEDE} · acceso de demostración</p>
+      <h1 className="font-display text-2xl font-extrabold text-primary">Iniciar sesión</h1>
+      <p className="text-sm text-muted-foreground">Elige tu rol · Sede {SEDE}</p>
       <div className="grid grid-cols-3 gap-2" role="group" aria-label="Rol">
         {ROLES.map((r) => (
           <Button key={r} type="button" size="sm" variant={role === r ? "default" : "outline"} onClick={() => setRole(r)}>
