@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 
 const ROLES: AppRole[] = ["estudiante", "organizador", "administrador"];
 
-export function DemoLogin({ redirect }: { redirect: string | undefined }) {
+export function DemoLogin() {
   const { signInDemo } = useAuth();
   const navigate = useNavigate();
   const [role, setRole] = useState<AppRole | null>(null); // rol elegido
@@ -29,7 +29,7 @@ export function DemoLogin({ redirect }: { redirect: string | undefined }) {
     }
     signInDemo({ role, nombre: nombre.trim() || ROLE_LABEL[role], facultad: role === "estudiante" ? facultad : "" });
     toast.success(`Entraste como ${ROLE_LABEL[role]}`);
-    navigate({ to: role === "estudiante" ? "/" : (redirect ?? "/") }); // el estudiante siempre va al inicio
+    navigate({ to: "/", replace: true });
   
   };
 
