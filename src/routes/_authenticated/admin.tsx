@@ -7,7 +7,7 @@ import { CATEGORY_ICONS } from "@/components/app/category-icon";
 import { CatalogManager, type FieldDef } from "@/components/admin/catalog-manager";
 import { UsersPanel, adminUsersQuery } from "@/components/admin/users-panel";
 import { SettingsPanel } from "@/components/admin/settings-panel";
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/components/app/empty-state";
 import { PageHero } from "@/components/app/page-hero";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -136,7 +136,7 @@ function AdminPage() {
               fields={CATEGORY_FIELDS}
               defaults={{ nombre: "", color: "#7a1f7a", icono: "Sparkles", orden: String(nextOrder), activa: true }}
               beforeSave={(p, isNew) =>
-                isNew ? { ...p, slug: slugify(String(p.nombre)) || crypto.randomUUID().slice(0, 8) } : p
+                isNew ? { ...p, slug: slugify(String(p["nombre"])) || crypto.randomUUID().slice(0, 8) } : p
               }
               deleteNote="Los eventos de esta categoría no se borran, pero quedarán sin categoría."
             />

@@ -73,7 +73,7 @@ function AuthPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       {USAR_LOGIN_DEMO ? (
-        <DemoLogin redirect={search.redirect} />
+        <DemoLogin />
       ) : (
         <form onSubmit={submit} className="space-y-4 rounded-2xl bg-card p-6 shadow-card">
           <h1 className="font-display text-2xl font-extrabold text-primary">

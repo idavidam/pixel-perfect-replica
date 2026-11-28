@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { friendlyError } from "@/lib/data";
 import { formatShortDate } from "@/lib/format";
 import type { AppRole } from "@/lib/types";
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/components/app/empty-state";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";

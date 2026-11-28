@@ -4,7 +4,7 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyError } from "@/lib/data";
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/components/app/empty-state";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -228,7 +228,7 @@ export function CatalogManager({
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label={`Editar ${String(row.nombre)}`}
+                      aria-label={`Editar ${String( row["nombre"])}`}
                       onClick={() => openEdit(row)}
                     >
                       <Pencil className="size-4" />
@@ -236,7 +236,7 @@ export function CatalogManager({
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label={`Eliminar ${String(row.nombre)}`}
+                      aria-label={`Eliminar ${String( row["nombre"])}`}
                       onClick={() => setToDelete(row)}
                     >
                       <Trash2 className="size-4 text-destructive" />
@@ -336,7 +336,7 @@ export function CatalogManager({
       <AlertDialog open={toDelete !== null} onOpenChange={(o) => !o && setToDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>¿Eliminar «{String(toDelete?.nombre ?? "")}»?</AlertDialogTitle>
+            <AlertDialogTitle>¿Eliminar «{String(toDelete?.["nombre"] ?? "")}»?</AlertDialogTitle>
             <AlertDialogDescription>
               {deleteNote ?? "Esta acción no se puede deshacer."}
             </AlertDialogDescription>
