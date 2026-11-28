@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Clock, MapPin } from "lucide-react";
+import { Building2, Clock, MapPin, Users } from "lucide-react";
 import { eventQuery } from "@/lib/data";
 import { formatLongDate, formatTimeRange } from "@/lib/format";
 import { CategoryBadge } from "@/components/app/category-badge";
@@ -32,6 +32,8 @@ function EventDetail() {
           <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{event.titulo}</h1>
           <p className="flex items-center gap-2 text-muted-foreground"><Clock className="size-4" />{formatLongDate(event.fecha_inicio)} · {formatTimeRange(event.fecha_inicio, event.fecha_fin)}</p>
           <p className="flex items-center gap-2 text-muted-foreground"><MapPin className="size-4" />{event.ubicacion}</p>
+          {event.campus && <p className="flex items-center gap-2 text-muted-foreground"><Building2 className="size-4" />{event.campus.nombre}{event.campus.ciudad ? ` · ${event.campus.ciudad}` : ""}</p>}
+          {event.publico_objetivo && <p className="flex items-center gap-2 text-muted-foreground"><Users className="size-4" />Dirigido a: {event.publico_objetivo}</p>}
           <p className="whitespace-pre-line leading-relaxed">{event.descripcion}</p>
         </div>
         <aside className="h-fit rounded-2xl bg-card p-5 shadow-card"><RegisterButton event={event} /></aside>
