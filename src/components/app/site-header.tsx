@@ -1,14 +1,28 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, History, LayoutDashboard, LogOut, Menu, PlusCircle, Settings, User } from "lucide-react";
-import { useState } from "react";
+import {
+  CalendarDays,
+  History,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  PlusCircle,
+  Settings,
+  User,
+} from "lucide-react";
+import { useRef, useState } from "react";
 import logoUtp from "@/assets/logo-utp.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -19,9 +33,11 @@ const activeCls = "bg-primary-soft text-primary";
 export function useSignOut() {
   const qc = useQueryClient();
   const navigate = useNavigate();
+  const { signOutDemo } = useAuth();
   return async () => {
     await qc.cancelQueries();
     qc.clear();
+    signOutDemo();
     await supabase.auth.signOut();
     navigate({ to: "/", replace: true });
   };
@@ -30,12 +46,20 @@ export function useSignOut() {
 export function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <img src={logoUtp.url} alt="Logo de la Universidad Tecnológica de Panamá" className="size-10 rounded-full bg-card p-0.5 shadow-sm sm:size-11" />
+      <img
+        src={logoUtp.url}
+        alt="Logo de la Universidad Tecnológica de Panamá"
+        className="size-10 rounded-full bg-card p-0.5 shadow-sm sm:size-11"
+      />
       <span className="leading-none">
-        <span className={`block font-display text-lg font-extrabold tracking-tight ${light ? "text-primary-foreground" : "text-primary"}`}>
+        <span
+          className={`block font-display text-lg font-extrabold tracking-tight ${light ? "text-primary-foreground" : "text-primary"}`}
+        >
           Actividades UTP
         </span>
-        <span className={`hidden text-[11px] font-medium sm:block ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
+        <span
+          className={`hidden text-[11px] font-medium sm:block ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}
+        >
           Universidad Tecnológica de Panamá
         </span>
       </span>
@@ -44,42 +68,62 @@ export function BrandMark({ light = false }: { light?: boolean }) {
 }
 
 export function SiteHeader() {
-  const { user, profile, isStaff, isAdmin } = useAuth();
+  const { isLoggedIn, profile, displayName, email, isStaff, isAdmin } = useAuth();
   const signOut = useSignOut();
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false); // ¿está abierto el menú del perfil?
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openMenu = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setMenuOpen(true);
+  };
+  const closeMenu = () => {
+    closeTimer.current = setTimeout(() => setMenuOpen(false), 150); // pequeña espera para poder mover el mouse al menú
+  };
 
   const links = (
     <>
-      <Link to="/" className={linkCls} activeProps={{ className: activeCls }} activeOptions={{ exact: true }} onClick={() => setOpen(false)}>
+      <Link
+        to="/"
+        className={linkCls}
+        activeProps={{ className: activeCls }}
+        activeOptions={{ exact: true }}
+        onClick={() => setOpen(false)}
+      >
         Inicio
       </Link>
-      <Link to="/cronograma" className={linkCls} activeProps={{ className: activeCls }} onClick={() => setOpen(false)}>
+      <Link
+        to="/cronograma"
+        className={linkCls}
+        activeProps={{ className: activeCls }}
+        onClick={() => setOpen(false)}
+      >
         Cronograma
       </Link>
-      {user && (
-        <>
-          <Link to="/mi-horario" className={linkCls} activeProps={{ className: activeCls }} onClick={() => setOpen(false)}>
-            Mi horario
-          </Link>
-          <Link to="/historial" className={linkCls} activeProps={{ className: activeCls }} onClick={() => setOpen(false)}>
-            Historial
-          </Link>
-        </>
-      )}
       {isStaff && (
-        <Link to="/mis-eventos" className={linkCls} activeProps={{ className: activeCls }} onClick={() => setOpen(false)}>
+        <Link
+          to="/mis-eventos"
+          className={linkCls}
+          activeProps={{ className: activeCls }}
+          onClick={() => setOpen(false)}
+        >
           Mis eventos
         </Link>
       )}
       {isAdmin && (
-        <Link to="/admin" className={linkCls} activeProps={{ className: activeCls }} onClick={() => setOpen(false)}>
+        <Link
+          to="/admin"
+          className={linkCls}
+          activeProps={{ className: activeCls }}
+          onClick={() => setOpen(false)}
+        >
           Administración
         </Link>
       )}
     </>
   );
 
-  const initials = (profile?.nombre || user?.email || "U").slice(0, 2).toUpperCase();
+  const initials = (displayName || email || "U").slice(0, 2).toUpperCase();
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
@@ -97,32 +141,69 @@ export function SiteHeader() {
               </Link>
             </Button>
           )}
-          {user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger className="rounded-full focus-visible:ring-2 focus-visible:ring-ring" aria-label="Menú de cuenta">
-                <Avatar className="size-9 border-2 border-primary/30">
-                  {profile?.foto_url && <AvatarImage src={profile.foto_url} alt="" />}
-                  <AvatarFallback className="bg-primary text-xs font-bold text-primary-foreground">{initials}</AvatarFallback>
-                </Avatar>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel className="truncate">
-                  {profile?.nombre || "Mi cuenta"}
-                  <span className="block truncate text-xs font-normal text-muted-foreground">{user.email}</span>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild><Link to="/perfil"><User /> Mi perfil</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/mi-horario"><CalendarDays /> Mi horario</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link to="/historial"><History /> Historial</Link></DropdownMenuItem>
-                {isStaff && <DropdownMenuItem asChild><Link to="/mis-eventos"><LayoutDashboard /> Mis eventos</Link></DropdownMenuItem>}
-                {isAdmin && <DropdownMenuItem asChild><Link to="/admin"><Settings /> Administración</Link></DropdownMenuItem>}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={signOut}><LogOut /> Cerrar sesión</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+          {isLoggedIn ? (
+            <div onMouseEnter={openMenu} onMouseLeave={closeMenu}>
+              <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen} modal={false}>
+                <DropdownMenuTrigger
+                  className="rounded-full focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label="Menú de cuenta"
+                >
+                  <Avatar className="size-9 border-2 border-primary/30">
+                    {profile?.foto_url && <AvatarImage src={profile.foto_url} alt="" />}
+                    <AvatarFallback className="bg-primary text-xs font-bold text-primary-foreground">
+                      {initials}
+                    </AvatarFallback>
+                  </Avatar>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel className="truncate">
+                    {displayName || "Mi cuenta"}
+                    <span className="block truncate text-xs font-normal text-muted-foreground">
+                      {email}
+                    </span>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link to="/perfil">
+                      <User /> Mi perfil
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link to="/mi-horario">
+                      <CalendarDays /> Mi horario
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link to="/historial">
+                      <History /> Historial
+                    </Link>
+                  </DropdownMenuItem>
+                  {isStaff && (
+                    <DropdownMenuItem asChild>
+                      <Link to="/mis-eventos">
+                        <LayoutDashboard /> Mis eventos
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
+                  {isAdmin && (
+                    <DropdownMenuItem asChild>
+                      <Link to="/admin">
+                        <Settings /> Administración
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={signOut}>
+                    <LogOut /> Cerrar sesión
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
           ) : (
             <Button asChild size="sm">
-              <Link to="/auth" search={{ redirect: undefined, mode: undefined }}>Iniciar sesión</Link>
+              <Link to="/auth" search={{ redirect: undefined, mode: undefined }}>
+                Iniciar sesión
+              </Link>
             </Button>
           )}
           <Sheet open={open} onOpenChange={setOpen}>

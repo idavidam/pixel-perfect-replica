@@ -1,11 +1,20 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+<<<<<<< HEAD
 import { useRef, useState } from "react";
 import { ImagePlus, PlusCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { campusesQuery, categoriesQuery, friendlyError, organizationsQuery, uploadImage } from "@/lib/data";
+=======
+import { useState } from "react";
+import { PlusCircle } from "lucide-react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
+import { campusesQuery, categoriesQuery, organizationsQuery } from "@/lib/data";
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
 import { localInputToIso } from "@/lib/format";
 import {
   MODALITY_LABEL,
@@ -41,8 +50,11 @@ const EMPTY = {
   descripcion: "",
   categoria_id: "",
   organizacion_id: "",
+<<<<<<< HEAD
   sede_id: "",
   publico_objetivo: "",
+=======
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
   inicio: "",
   fin: "",
   modalidad: "presencial" as Modality,
@@ -77,8 +89,11 @@ function NuevoEvento() {
   const { data: campuses = [] } = useQuery(campusesQuery);
   const [f, setF] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
+<<<<<<< HEAD
   const [uploading, setUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+=======
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
 
   // set("titulo") devuelve la función que actualiza ese campo
   const set =
@@ -100,6 +115,7 @@ function NuevoEvento() {
     );
   }
 
+<<<<<<< HEAD
   // Sede elegida; si aún no se elige, Panamá Oeste (o la primera activa que exista)
   const activeCampuses = campuses.filter((c) => c.activa || c.id === f.sede_id);
   const defaultSedeId =
@@ -128,6 +144,11 @@ function NuevoEvento() {
       setUploading(false);
     }
   };
+=======
+  // La sede por defecto es Panamá Oeste (o la primera que exista)
+  const sedeId =
+    campuses.find((c) => c.nombre.toLowerCase().includes("oeste"))?.id ?? campuses[0]?.id ?? null;
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
 
   const save = async (estado: EventStatus) => {
     if (!user) {
@@ -138,7 +159,10 @@ function NuevoEvento() {
     const fin = localInputToIso(f.fin);
     if (!f.titulo.trim()) return void toast.error("Escribe el título");
     if (!f.categoria_id) return void toast.error("Elige una categoría");
+<<<<<<< HEAD
     if (uploading) return void toast.error("Espera a que termine de subirse la imagen");
+=======
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
     if (!inicio || !fin) return void toast.error("Indica la fecha de inicio y de fin");
     if (new Date(fin) < new Date(inicio))
       return void toast.error("El fin no puede ser antes del inicio");
@@ -152,7 +176,10 @@ function NuevoEvento() {
         categoria_id: f.categoria_id,
         organizacion_id: f.organizacion_id || null,
         sede_id: sedeId,
+<<<<<<< HEAD
         publico_objetivo: f.publico_objetivo.trim(),
+=======
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
         creado_por: user.id,
         fecha_inicio: inicio,
         fecha_fin: fin,
@@ -202,7 +229,11 @@ function NuevoEvento() {
     fecha_limite: localInputToIso(f.limite),
     horas_labor_social: Number(f.horas) || 0,
     requisitos: f.requisitos,
+<<<<<<< HEAD
     publico_objetivo: f.publico_objetivo,
+=======
+    publico_objetivo: "",
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
     destacado: f.destacado,
     estado: "publicado",
     inscritos_count: 0,
@@ -302,6 +333,7 @@ function NuevoEvento() {
                 ))}
               </select>
             </Field>
+<<<<<<< HEAD
             <Field label="Sede" id="sede">
               <select id="sede" className={selectCls} value={sedeId ?? ""} onChange={set("sede_id")}>
                 {activeCampuses.length === 0 && <option value="">Sin sedes disponibles</option>}
@@ -313,6 +345,8 @@ function NuevoEvento() {
                 ))}
               </select>
             </Field>
+=======
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
             <Field label="Lugar" id="ubicacion">
               <Input id="ubicacion" value={f.ubicacion} onChange={set("ubicacion")} />
             </Field>
@@ -348,6 +382,7 @@ function NuevoEvento() {
               <Input id="horas" type="number" min={0} value={f.horas} onChange={set("horas")} />
             </Field>
           </div>
+<<<<<<< HEAD
           <Field label="Público objetivo" id="publico">
             <Input
               id="publico"
@@ -402,6 +437,19 @@ function NuevoEvento() {
                 onChange={set("banner_url")}
               />
             </div>
+=======
+          <Field label="Requisitos" id="requisitos">
+            <Textarea id="requisitos" rows={2} value={f.requisitos} onChange={set("requisitos")} />
+          </Field>
+          <Field label="Imagen del banner (enlace, opcional)" id="banner">
+            <Input
+              id="banner"
+              type="url"
+              placeholder="https://…"
+              value={f.banner_url}
+              onChange={set("banner_url")}
+            />
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
           </Field>
           {isAdmin && (
             <label className="flex items-center gap-2 text-sm font-medium">
@@ -414,13 +462,21 @@ function NuevoEvento() {
             </label>
           )}
           <div className="flex flex-wrap gap-3 pt-2">
+<<<<<<< HEAD
             <Button type="submit" disabled={busy || uploading}>
+=======
+            <Button type="submit" disabled={busy}>
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
               Publicar evento
             </Button>
             <Button
               type="button"
               variant="outline"
+<<<<<<< HEAD
               disabled={busy || uploading}
+=======
+              disabled={busy}
+>>>>>>> 88c4e3f085f64da98df3efe94d69f305336ad14d
               onClick={() => void save("borrador")}
             >
               Guardar borrador
