@@ -4,18 +4,23 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { profileQuery, rolesQuery } from "./data";
 import type { AppRole, Profile } from "./types";
-import { clearDemoSession, getDemoSession, saveDemoSession, type DemoSession } from "./demo-session";
+import {
+  clearDemoSession,
+  getDemoSession,
+  saveDemoSession,
+  type DemoSession,
+} from "./demo-session";
 
 type AuthValue = {
   user: User | null;
   loading: boolean;
   profile: Profile | null;
   roles: AppRole[];
-  isOrganizer: boolean;
   isAdmin: boolean;
   isStaff: boolean;
-  demo: DemoSession | null;   
-  isLoggedIn: boolean;        
+  demo: DemoSession | null;
+  isLoggedIn: boolean;
+  displayName: string;
   email: string | null;
   signInDemo: (s: DemoSession) => void;
   signOutDemo: () => void;
@@ -27,9 +32,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [demo, setDemo] = useState<DemoSession | null>(null);
+
   useEffect(() => {
-    setDemo(getDemoSession()); 
+    setDemo(getDemoSession());
   }, []);
+
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
@@ -44,9 +51,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const { data: profile } = useQuery(profileQuery(user?.id));
   const { data: roles } = useQuery(rolesQuery(user?.id));
-  const r: AppRole[] = demo ? [demo.role] : (roles ?? []); 
+  const r: AppRole[] = demo ? [demo.role] : (roles ?? []);
   const isAdmin = r.includes("administrador");
-  const isOrganizer = r.includes("organizador");
 
   return (
     <AuthContext.Provider
@@ -56,8 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profile: profile ?? null,
         roles: r,
         isAdmin,
-        isOrganizer,
-        isStaff: isAdmin || isOrganizer,
+        isStaff: isAdmin, // sin rol organizador: solo el administrador gestiona actividades
         demo,
         isLoggedIn: !!user || !!demo,
         displayName: profile?.nombre || demo?.nombre || "",

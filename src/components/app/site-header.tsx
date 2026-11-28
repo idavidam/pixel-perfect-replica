@@ -1,15 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  CalendarDays,
-  History,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  PlusCircle,
-  Settings,
-  User,
-} from "lucide-react";
+import { CalendarDays, History, LogOut, Menu, Settings, User } from "lucide-react";
 import { useRef, useState } from "react";
 import logoUtp from "@/assets/logo-utp.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
@@ -102,12 +93,12 @@ export function SiteHeader() {
       </Link>
       {isStaff && (
         <Link
-          to="/mis-eventos"
+          to="/mis-eventos/nuevo"
           className={linkCls}
           activeProps={{ className: activeCls }}
           onClick={() => setOpen(false)}
         >
-          Mis eventos
+          Agregar actividad
         </Link>
       )}
       {isAdmin && (
@@ -134,13 +125,6 @@ export function SiteHeader() {
           {links}
         </nav>
         <div className="flex items-center gap-2">
-          {isStaff && (
-            <Button asChild size="sm" className="hidden sm:inline-flex">
-              <Link to="/mis-eventos/nuevo">
-                <PlusCircle /> Crear evento
-              </Link>
-            </Button>
-          )}
           {isLoggedIn ? (
             <div onMouseEnter={openMenu} onMouseLeave={closeMenu}>
               <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen} modal={false}>
@@ -178,13 +162,6 @@ export function SiteHeader() {
                       <History /> Historial
                     </Link>
                   </DropdownMenuItem>
-                  {isStaff && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/mis-eventos">
-                        <LayoutDashboard /> Mis eventos
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
                   {isAdmin && (
                     <DropdownMenuItem asChild>
                       <Link to="/admin">
@@ -218,11 +195,6 @@ export function SiteHeader() {
               </SheetHeader>
               <nav className="mt-2 flex flex-col gap-1 px-4" aria-label="Menú móvil">
                 {links}
-                {isStaff && (
-                  <Link to="/mis-eventos/nuevo" className={linkCls} onClick={() => setOpen(false)}>
-                    Crear evento
-                  </Link>
-                )}
               </nav>
             </SheetContent>
           </Sheet>
