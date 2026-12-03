@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, History, LogOut, Menu, Settings, User } from "lucide-react";
 import { useRef, useState } from "react";
-import logoUtp from "@/assets/logo-utp.png.asset.json";
+const logoUtp = { url: "/images/logo-utp.png" };
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";

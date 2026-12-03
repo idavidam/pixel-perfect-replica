@@ -14,7 +14,7 @@ const ROLES: AppRole[] = ["estudiante", "administrador"];
 
 // false = el administrador entra con correo y contraseña reales (puede guardar en la base de datos).
 // true  = el administrador entra SIN contraseña, solo para ver las páginas (NO puede guardar).
-const ADMIN_SIN_CONTRASENA = true as boolean;
+const ADMIN_SIN_CONTRASENA = false as boolean;
 
 export function DemoLogin() {
   const { signInDemo, signOutDemo } = useAuth();

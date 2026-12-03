@@ -51,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const { data: profile } = useQuery(profileQuery(user?.id));
   const { data: roles } = useQuery(rolesQuery(user?.id));
-  const r: AppRole[] = demo ? [demo.role] : (roles ?? []);
+  const r: AppRole[] = demo && !user ? [demo.role] : (roles ?? []);
   const isAdmin = r.includes("administrador");
 
   return (

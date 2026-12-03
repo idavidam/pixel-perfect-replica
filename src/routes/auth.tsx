@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { DemoLogin } from "@/components/app/demo-login";
 
 // true = solo se muestra el acceso por rol (demo). false = solo el formulario real con correo y contraseña.
-const USAR_LOGIN_DEMO = true;
+const USAR_LOGIN_DEMO = false;
 
 type Search = { redirect: string | undefined; mode: "registro" | undefined };
 
